@@ -1,0 +1,28 @@
+# Normalise line endings so the repo is identical regardless of the OS it was
+# committed from. Without this, Windows checkouts produce spurious whole-file
+# diffs for every collaborator on macOS or Linux.
+* text=auto eol=lf
+
+# Windows-only scripts must keep CRLF to run correctly.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets: never touch, never diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.joblib binary
+*.woff binary
+*.woff2 binary
+
+# Keep generated lockfiles out of diff review and out of language stats.
+package-lock.json -diff linguist-generated=true
+
+# GitHub language stats: report this as a Python/TypeScript project rather than
+# letting vendored or generated files skew the bar.
+docs/** linguist-documentation=true
+matlab/** linguist-detectable=true

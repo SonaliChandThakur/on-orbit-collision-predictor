@@ -1,0 +1,60 @@
+# ---------- Python ----------
+env/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.ruff_cache/
+.pytest_cache/
+
+# ---------- Django ----------
+db.sqlite3
+db.sqlite3-journal
+*.log
+backend/staticfiles/*
+!backend/staticfiles/.gitkeep
+mediafiles/
+media/
+
+# Trained model artifacts are regenerated with `npm run train`.
+backend/engine/ml/artifacts/*.joblib
+backend/engine/ml/artifacts/*.json
+
+# ---------- Node / Next.js ----------
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ---------- Environment ----------
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.local.example
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- MATLAB ----------
+*.asv
+*.mex*
+slprj/
