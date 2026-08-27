@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* System stacks rather than a webfont download, so the build stays hermetic
+     and the first paint has no font swap. */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-void text-ink antialiased;
+  font-family: var(--font-sans);
+  /* A faint starfield: two radial gradients at different scales, fixed to the
+     viewport so it does not scroll with content. */
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(226, 240, 255, 0.35) 50%, transparent 50%),
+    radial-gradient(1px 1px at 70% 65%, rgba(226, 240, 255, 0.22) 50%, transparent 50%),
+    radial-gradient(circle at 12% -10%, rgba(56, 189, 248, 0.12), transparent 45%),
+    radial-gradient(circle at 92% 8%, rgba(129, 140, 248, 0.1), transparent 42%);
+  background-size:
+    340px 340px,
+    520px 520px,
+    100% 100%,
+    100% 100%;
+  background-attachment: fixed;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-hull bg-panel/80 backdrop-blur-sm;
+  }
+
+  .panel-heading {
+    @apply flex items-center justify-between gap-3 border-b border-hull px-5 py-3.5;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold tracking-wide text-ink;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-hull bg-void/70 px-3 py-2 text-sm text-ink
+           placeholder:text-muted/60 focus:border-accent focus:outline-none
+           focus:ring-1 focus:ring-accent/40 disabled:opacity-50;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm
+           font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-void hover:bg-sky-300;
+  }
+
+  .btn-secondary {
+    @apply btn border border-hull bg-panel text-ink hover:border-accent/60 hover:text-accent;
+  }
+
+  .btn-ghost {
+    @apply btn text-muted hover:bg-hull/50 hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn border border-risk-critical/40 text-risk-critical hover:bg-risk-critical/10;
+  }
+
+  .table-wrap {
+    /* Wide tables scroll inside their own container; the page body never does. */
+    @apply w-full overflow-x-auto;
+  }
+
+  .th {
+    @apply whitespace-nowrap px-4 py-2.5 text-left text-[11px] font-semibold uppercase
+           tracking-wider text-muted;
+  }
+
+  .td {
+    @apply whitespace-nowrap px-4 py-3 text-sm text-ink/90;
+  }
+
+  .row {
+    @apply border-t border-hull/70 transition-colors hover:bg-hull/25;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    @apply text-[13px] tabular-nums;
+  }
+}
+
+/* Scrollbars that match the panel chrome instead of the OS default. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2942;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d3b5c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

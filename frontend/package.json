@@ -1,0 +1,37 @@
+{
+  "name": "on-orbit-collision-predictor-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "next": "^16.3.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "@types/node": "^20.16.11",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@types/three": "^0.169.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.3",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.3"
+  },
+  "//overrides": "Next 14 pins postcss 8.4.31, which carries four advisories (GHSA-qx2v-qp2m-jg93 plus the sourceMappingURL path-traversal chain). 8.5.x is the patched line and is API-compatible within the same major, so this dedupes the nested copy instead of forcing a breaking framework upgrade.",
+  "overrides": {
+    "postcss": "$postcss"
+  },
+  "description": "Next.js frontend for the On-Orbit Collision Predictor."
+}
