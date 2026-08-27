@@ -1,0 +1,33 @@
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["migrations", ".venv", "env", "staticfiles"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # import sorting
+    "UP",  # pyupgrade
+    "B",   # bugbear
+    "C4",  # comprehensions
+    "DJ",  # Django-specific checks
+]
+ignore = [
+    "E501",  # line length is handled by the formatter
+    "B008",  # DRF and Django idiomatically call functions in argument defaults
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Settings modules are flat configuration; star-style re-exports and long
+# literals are the point.
+"config/settings.py" = ["F405", "F403"]
+# Tests are allowed to shadow builtins and use assert-heavy style.
+"**/tests/*.py" = ["B011"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["accounts", "common", "conjunctions", "config", "engine", "monitoring"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

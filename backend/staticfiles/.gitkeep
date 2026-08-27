@@ -1,0 +1,2 @@
+# Target for `python manage.py collectstatic`. Kept in git so WhiteNoise does not
+# warn about a missing STATIC_ROOT before the first collectstatic run.

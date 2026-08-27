@@ -1,0 +1,7 @@
+# Development dependencies: everything in base plus linting and formatting.
+#
+#   pip install -r requirements/dev.txt
+
+-r base.txt
+
+ruff==0.6.9
