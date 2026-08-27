@@ -1,0 +1,2 @@
+# Trained model artifacts land here (git-ignored).
+# Generate them with: python manage.py train_model
